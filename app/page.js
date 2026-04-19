@@ -2,12 +2,36 @@
 
 import { useState, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import AppleHero from "../components/AppleHero";
+import Stack from "../components/Stack";
 
 export default function Home() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  // Framer Motion for 3D Parallax (Subtle for the long card)
+  // Images for the stacks
+  const stack1Images = [
+    "https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1464347719102-1c25526ea020?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1549417229-aa67d3263c09?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=500&auto=format"
+  ];
+
+  const stack2Images = [
+    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1514525253361-b83f859b73c0?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1533294160622-d5fece3e080d?q=80&w=500&auto=format"
+  ];
+
+  const stack3Images = [
+    "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1533294485640-5a397836d52f?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1470753937643-efeb931202a9?q=80&w=500&auto=format",
+    "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?q=80&w=500&auto=format"
+  ];
+
+  // Framer Motion for 3D Parallax...
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -36,18 +60,6 @@ export default function Home() {
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 1,
-        ease: [0.16, 1, 0.3, 1]
-      }
-    }
   };
 
   const rowVariants = {
@@ -116,26 +128,8 @@ export default function Home() {
           </AnimatePresence>
         </button>
 
-        {/* Header Section */}
-        <header className="card-header" style={{ marginBottom: '80px' }}>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="title"
-          >
-            Happy Birthday
-          </motion.h1>
-          <motion.span 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="celebration-badge" 
-            style={{ marginTop: '24px' }}
-          >
-            A Special Day for a Special Person
-          </motion.span>
-        </header>
+        {/* Apple-style Hello Hero Section */}
+        <AppleHero />
 
         {/* Row 1: Para | Box */}
         <motion.section 
@@ -154,7 +148,13 @@ export default function Home() {
             </p>
           </div>
           <div className="image-box">
-            <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?auto=format&fit=crop&q=80&w=800" alt="Celebration" />
+            <Stack 
+              randomRotation={true} 
+              sendToBackOnClick={true}
+              cards={stack1Images.map((src, i) => (
+                <img key={i} src={src} alt="celebration" className="card-image" />
+              ))}
+            />
           </div>
         </motion.section>
 
@@ -175,7 +175,13 @@ export default function Home() {
             </p>
           </div>
           <div className="image-box">
-            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=800" alt="Flowers" />
+            <Stack 
+              randomRotation={true} 
+              sendToBackOnClick={true}
+              cards={stack2Images.map((src, i) => (
+                <img key={i} src={src} alt="moments" className="card-image" />
+              ))}
+            />
           </div>
         </motion.section>
 
@@ -196,7 +202,13 @@ export default function Home() {
             </p>
           </div>
           <div className="image-box">
-            <img src="https://images.unsplash.com/photo-1464347719102-1c25526ea020?auto=format&fit=crop&q=80&w=800" alt="Gift" />
+            <Stack 
+              randomRotation={true} 
+              sendToBackOnClick={true}
+              cards={stack3Images.map((src, i) => (
+                <img key={i} src={src} alt="memories" className="card-image" />
+              ))}
+            />
           </div>
         </motion.section>
 
