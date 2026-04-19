@@ -26,15 +26,17 @@ body {
 .app-container {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  perspective: 1000px;
+  padding: 80px 0; /* Room at top and bottom */
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .video-bg {
-  position: absolute;
+  position: fixed; /* Fixed background */
   top: 0;
   left: 0;
   width: 100%;
@@ -45,7 +47,7 @@ body {
 }
 
 .bg-overlay {
-  position: absolute;
+  position: fixed; /* Fixed overlay */
   top: 0;
   left: 0;
   width: 100%;
@@ -72,22 +74,23 @@ body {
   position: relative;
   z-index: 10;
   width: 92vw;
-  min-height: 460px;
+  height: auto; /* Remove height constraint */
+  min-height: 100vh;
   max-width: 1400px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 48px;
-  padding: 64px;
+  padding: 80px 64px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center; /* Center aligned for the main layout */
+  text-align: center;
   box-shadow: 
     0 8px 128px rgba(0, 0, 0, 0.3),
     inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  overflow: hidden;
+  overflow: visible; /* Allow content to flow */
   /* Transitions handled by Framer Motion */
 }
 
@@ -128,9 +131,51 @@ body {
   margin-bottom: 24px;
 }
 
+.content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  width: 100%;
+  margin: 120px 0;
+}
+
+.content-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.para-content {
+  flex: 1;
+  text-align: left;
+}
+
+.image-box {
+  flex: 1;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.02);
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: transform 0.8s ease;
+}
+
+.image-box:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
 .title {
   font-family: var(--font-display);
-  font-size: 3.5rem;
+  font-size: 5rem; /* Larger title for the long card */
   font-weight: 600;
   margin: 0;
   background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);

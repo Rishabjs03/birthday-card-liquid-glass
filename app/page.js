@@ -7,15 +7,15 @@ export default function Home() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  // Framer Motion for 3D Parallax
+  // Framer Motion for 3D Parallax (Subtle for the long card)
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
+  const mouseXSpring = useSpring(x, { stiffness: 100, damping: 30 });
+  const mouseYSpring = useSpring(y, { stiffness: 100, damping: 30 });
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["2deg", "-2deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-2deg", "2deg"]);
 
   const toggleSound = () => {
     if (videoRef.current) {
@@ -27,11 +27,8 @@ export default function Home() {
   const handleMouseMove = (e) => {
     const { clientX, clientY } = e;
     const { innerWidth, innerHeight } = window;
-    
-    // Normalize values between -0.5 and 0.5
     const xPct = (clientX / innerWidth) - 0.5;
     const yPct = (clientY / innerHeight) - 0.5;
-    
     x.set(xPct);
     y.set(yPct);
   };
@@ -41,25 +38,25 @@ export default function Home() {
     y.set(0);
   };
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3
-      }
-    }
-  };
-
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     show: { 
       opacity: 1, 
       y: 0,
       transition: {
-        duration: 0.8,
+        duration: 1,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
+  const rowVariants = {
+    hidden: { opacity: 0, y: 50 },
+    show: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 1.2,
         ease: [0.16, 1, 0.3, 1]
       }
     }
@@ -71,7 +68,7 @@ export default function Home() {
       onMouseMove={handleMouseMove} 
       onMouseLeave={handleMouseLeave}
     >
-      {/* Background video */}
+      {/* Background video - FIXED */}
       <video
         ref={videoRef}
         autoPlay
@@ -84,14 +81,13 @@ export default function Home() {
         Your browser does not support the video tag.
       </video>
 
-      {/* Overlay that adds the noise and blurry effect behind the main card */}
+      {/* Overlay - FIXED */}
       <div className="bg-overlay"></div>
 
       {/* Liquid Design Container (Clean/Neutral) */}
-      <div className="liquid-container">
-      </div>
+      <div className="liquid-container"></div>
 
-      {/* The main screen / glass card */}
+      {/* The scrolling glass card */}
       <motion.article 
         className="glass-card"
         style={{
@@ -99,9 +95,9 @@ export default function Home() {
           rotateY,
           transformStyle: "preserve-3d"
         }}
-        initial={{ opacity: 0, scale: 0.98, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="card-glare"></div>
         
@@ -109,64 +105,108 @@ export default function Home() {
         <button className="audio-toggle-card" onClick={toggleSound} title={isMuted ? "Unmute" : "Mute"}>
           <AnimatePresence mode="wait">
             {isMuted ? (
-              <motion.div
-                key="muted"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-              >
+              <motion.div key="muted" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
               </motion.div>
             ) : (
-              <motion.div
-                key="unmuted"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                className="sound-waves"
-              >
-                <span></span>
-                <span></span>
-                <span></span>
+              <motion.div key="unmuted" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} className="sound-waves">
+                <span></span><span></span><span></span>
               </motion.div>
             )}
           </AnimatePresence>
         </button>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-          className="card-content-wrapper"
-        >
-          <header className="card-header">
-            <motion.h1 variants={itemVariants} className="title">Happy Birthday</motion.h1>
-            <motion.span variants={itemVariants} className="celebration-badge" style={{ marginTop: '12px' }}>Personal Greeting</motion.span>
-          </header>
-          
-          <motion.div 
-            variants={{
-              hidden: { width: 0, opacity: 0 },
-              show: { width: 40, opacity: 1, transition: { duration: 1, delay: 0.5 } }
-            }}
-            className="content-divider" 
-            style={{ margin: '48px 0' }}
-          ></motion.div>
-          
-          <div className="card-body">
-            <motion.p variants={itemVariants} className="subtitle" style={{ textAlign: 'left', maxWidth: '600px' }}>
-              To someone who brings so much joy and light into every room. 
-              May your day be as beautiful and vibrant as you are.
-            </motion.p>
-          </div>
+        {/* Header Section */}
+        <header className="card-header" style={{ marginBottom: '80px' }}>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="title"
+          >
+            Happy Birthday
+          </motion.h1>
+          <motion.span 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="celebration-badge" 
+            style={{ marginTop: '24px' }}
+          >
+            A Special Day for a Special Person
+          </motion.span>
+        </header>
 
-          <footer className="card-footer" style={{ marginTop: 'auto' }}>
-            <motion.div variants={itemVariants} className="sparkle-container">
-              <span className="sparkle">✨</span>
-              <span className="date">April 19, 2026</span>
-            </motion.div>
-          </footer>
-        </motion.div>
+        {/* Row 1: Para | Box */}
+        <motion.section 
+          variants={rowVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="content-row"
+        >
+          <div className="para-content">
+            <h2 className="subtitle" style={{ color: 'white', marginBottom: '20px', fontSize: '2rem' }}>A New Chapter</h2>
+            <p className="subtitle">
+              Today marks the beginning of another beautiful journey. May your path be filled with 
+              unending joy, laughter, and the kind of moments that take your breath away. 
+              You deserve every bit of happiness the world has to offer.
+            </p>
+          </div>
+          <div className="image-box">
+            <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?auto=format&fit=crop&q=80&w=800" alt="Celebration" />
+          </div>
+        </motion.section>
+
+        {/* Row 2: Box | Para */}
+        <motion.section 
+          variants={rowVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="content-row reverse"
+        >
+          <div className="para-content">
+            <h2 className="subtitle" style={{ color: 'white', marginBottom: '20px', fontSize: '2rem' }}>Radiant Energy</h2>
+            <p className="subtitle">
+              Your spirit is a light that inspires everyone around you. Thank you for being the 
+              amazing person you are. May this year be your most radiant one yet, 
+              full of growth, success, and love.
+            </p>
+          </div>
+          <div className="image-box">
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=800" alt="Flowers" />
+          </div>
+        </motion.section>
+
+        {/* Row 3: Para | Box */}
+        <motion.section 
+          variants={rowVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="content-row"
+        >
+          <div className="para-content">
+            <h2 className="subtitle" style={{ color: 'white', marginBottom: '20px', fontSize: '2rem' }}>Cherished Moments</h2>
+            <p className="subtitle">
+              Hold onto the beautiful memories we've made and look forward to the ones yet to come. 
+              Here's to a day that's as unique and wonderful as you are. 
+              Happy Birthday, truly and deeply.
+            </p>
+          </div>
+          <div className="image-box">
+            <img src="https://images.unsplash.com/photo-1464347719102-1c25526ea020?auto=format&fit=crop&q=80&w=800" alt="Gift" />
+          </div>
+        </motion.section>
+
+        <footer className="card-footer" style={{ marginTop: '100px', paddingBottom: '40px' }}>
+          <div className="sparkle-container" style={{ fontSize: '1.2rem' }}>
+            <span className="sparkle">✨</span>
+            <span className="date">April 19, 2026</span>
+            <span className="sparkle">✨</span>
+          </div>
+        </footer>
       </motion.article>
     </main>
   );
