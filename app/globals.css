@@ -242,16 +242,42 @@ body {
   transform: scale(0.95);
 }
 
-/* Viewport Adjustments */
-@media (max-width: 640px) {
+/* Viewport Adjustments for Responsiveness */
+@media (max-width: 768px) {
   .glass-card {
     padding: 32px;
+    width: 94vw;
     border-radius: 32px;
+    min-height: 400px;
   }
   .title {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
   .subtitle {
     font-size: 1rem;
+    max-width: 100% !important;
+  }
+  .audio-toggle-card {
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+  .content-divider {
+    margin: 32px 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 24px;
+    min-height: 380px;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+  .celebration-badge {
+    padding: 4px 10px;
+    font-size: 0.65rem;
   }
 }
