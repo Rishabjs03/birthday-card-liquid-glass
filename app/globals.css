@@ -18,7 +18,8 @@ body {
   padding: 0;
   background-color: #000;
   color: #fff;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   font-family: var(--font-main);
   line-height: 1.5;
 }
