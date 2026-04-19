@@ -81,7 +81,14 @@ export default function AppleHero() {
 
         @media (max-width: 768px) {
           .apple-hero-container {
-            min-height: 240px;
+            min-height: 180px;
+          }
+          .apple-text {
+            font-size: clamp(40px, 12vw, 80px);
+          }
+          .apple-subtitle {
+             font-size: 10px;
+             letter-spacing: 0.3em;
           }
         }
       `}</style>
