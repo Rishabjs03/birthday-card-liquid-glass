@@ -72,7 +72,7 @@ body {
   position: relative;
   z-index: 10;
   width: 92vw;
-  min-height: 460px; /* More restrained size while still being wide */
+  min-height: 460px;
   max-width: 1400px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(40px) saturate(180%);
@@ -87,9 +87,8 @@ body {
   box-shadow: 
     0 8px 128px rgba(0, 0, 0, 0.3),
     inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  animation: cardEntrance 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   overflow: hidden;
+  /* Transitions handled by Framer Motion */
 }
 
 .glass-card:hover {
@@ -186,47 +185,34 @@ body {
   }
 }
 
-@keyframes textEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Sound Wave Animation for Toggle */
+.sound-waves {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 18px;
 }
 
-.title {
-  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: 0.2s;
-  opacity: 0;
+.sound-waves span {
+  width: 2px;
+  height: 100%;
+  background: white;
+  border-radius: 2px;
+  animation: wave 0.6s infinite ease-in-out alternate;
 }
 
-.celebration-badge {
-  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.sound-waves span:nth-child(2) {
   animation-delay: 0.1s;
-  opacity: 0;
 }
 
-.subtitle {
-  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: 0.4s;
-  opacity: 0;
+.sound-waves span:nth-child(3) {
+  animation-delay: 0.2s;
 }
 
-.content-divider {
-  animation: dividerExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: 0.3s;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  margin: 32px 0;
-}
-
-@keyframes dividerExpand {
-  from { width: 0; opacity: 0; }
-  to { width: 40px; opacity: 1; }
+@keyframes wave {
+  from { height: 4px; }
+  to { height: 16px; }
 }
 
 @keyframes pulse {
