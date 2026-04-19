@@ -99,21 +99,20 @@ body {
     inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
-/* Card Glare Effect */
+/* Card Glare Effect - Static/Subtle */
 .card-glare {
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: radial-gradient(
-    circle at center,
-    rgba(255, 255, 255, 0.08) 0%,
+    circle at 20% 20%,
+    rgba(255, 255, 255, 0.05) 0%,
     transparent 50%
   );
   pointer-events: none;
   z-index: -1;
-  animation: glareMove 10s infinite linear;
 }
 
 .celebration-badge {
@@ -176,11 +175,10 @@ body {
   animation: pulse 2.5s infinite ease-in-out;
 }
 
-/* Animations */
 @keyframes cardEntrance {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(30px);
+    transform: scale(0.98) translateY(20px);
   }
   to {
     opacity: 1;
@@ -188,9 +186,47 @@ body {
   }
 }
 
-@keyframes glareMove {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes textEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.celebration-badge {
+  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.subtitle {
+  animation: textEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+.content-divider {
+  animation: dividerExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  margin: 32px 0;
+}
+
+@keyframes dividerExpand {
+  from { width: 0; opacity: 0; }
+  to { width: 40px; opacity: 1; }
 }
 
 @keyframes pulse {
