@@ -46,3 +46,22 @@
   object-fit: cover;
   pointer-events: none;
 }
+
+/* ── Mobile adjustments ── */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .stack-container {
+    perspective: 500px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 1.2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
